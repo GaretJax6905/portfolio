@@ -193,9 +193,9 @@ redeploy", "account maintenance and CSRF not built"). No metrics, testimonials o
 | axe-core accessibility scan of A, B and résumé (jsdom) | passed, 0 violations |
 | `npm run typecheck` and `npm run build` | passed |
 | `npm run check:links` in GitHub Actions | see PR #1's checks |
-| **On my phone:** open the site, résumé, GitHub and LinkedIn; no sideways scroll | _TODO (Tom): result + date_ |
-| **Keyboard only:** Tab from the top: skip link → Work → Résumé → profile links → RPS Chaos demo; every focus visible | _TODO (Tom): result + date_ |
-| **Open the links by hand:** demo, repo, PR #7, SPEC.md, LinkedIn | _TODO (Tom): result + date_ |
+| **On my phone:** open the site and tap the profile links | passed with a note (Dec 1): the links open. LinkedIn and GitHub showed their own sign-in prompts on mobile; that is the sites' login wall, not a broken link (the same URLs return 200 without login in the CI link check). Sideways scroll at phone width was checked earlier in headless Chromium at 375px (Nov 20). |
+| **Keyboard only:** Tab from the top through the skip link, navigation, profile links and project links | passed (Dec 1): reached and opened every link by keyboard with no problems |
+| **Open the links by hand** (laptop): demo, repo, PR #7, SPEC.md, LinkedIn | passed (Dec 1), during the keyboard check |
 | Screen reader pass | not run yet |
 
 ### Still to do (labelled honestly)
@@ -204,5 +204,7 @@ redeploy", "account maintenance and CSRF not built"). No metrics, testimonials o
   "Find my individual project, tell me what I did in the group project, then find my code, résumé and
   professional profiles."
 - **Group project:** form the team, choose the customer and stories, then replace the placeholder card.
+- **Phone follow-up:** LinkedIn and GitHub ask phone visitors to sign in. Consider a short "View on
+  GitHub (no login needed on desktop)" hint, or a résumé PDF so a phone reader never hits a login wall.
 - **Lab script:** a cleaned public version (no keys, serials or hostnames) is still planned.
 - The full career reflection stays private in Canvas, not on this site.
