@@ -174,10 +174,11 @@ or *not run yet* instead of hiding gaps; every claim on a card links to a demo, 
 | Creative case study (RPS Chaos) | First card | Updated Dec 1: account settings, password change signs out other devices, CSRF, persistent disk, 140 tests, PR #7, live redeploy check |
 | Group case study | Second card | **Honest status: not started.** No team or customer as of Dec 1, 2026; labelled *planned*. The made-up "Bench & Bolt" placeholder was removed. |
 | What I personally built | "My part" on every card | RPS Chaos solo; lab script mine; group slice not assigned yet |
-| Résumé | `#/resume`, linked from the first screen | Draft, printable |
+| Résumé | `#/resume`, linked from the first screen | Work bullets confirmed accurate by me (Dec 1); printable |
 | GitHub and LinkedIn | Left column and Contact | Both live links |
 | Email | Left column and Contact | `tm572@njit.edu` (NJIT), alongside LinkedIn |
 | Working project links | RPS Chaos card + "Other work" | Link checker runs in CI on every push |
+| Work case study: campus internet slowdown | Fourth card + résumé bullet | **In progress.** Added Dec 1: measuring and stopping background update downloads on lab PCs. Security-sensitive details (firewall vendor, IP addresses, account findings) left out because the site is public. |
 
 ### Claims I can support
 
@@ -193,7 +194,7 @@ redeploy", "account maintenance and CSRF not built"). No metrics, testimonials o
 | axe-core accessibility scan of A, B and résumé (jsdom) | passed, 0 violations |
 | `npm run typecheck` and `npm run build` | passed |
 | `npm run check:links` in GitHub Actions | see PR #1's checks |
-| **On my phone:** open the site and tap the profile links | passed with a note (Dec 1): the links open. LinkedIn and GitHub showed their own sign-in prompts on mobile; that is the sites' login wall, not a broken link (the same URLs return 200 without login in the CI link check). Sideways scroll at phone width was checked earlier in headless Chromium at 375px (Nov 20). |
+| **On my phone:** open the site and tap the profile links | passed with a note (Dec 1): the links open. LinkedIn and GitHub showed their own sign-in prompts on mobile; that is the sites' login wall, not a broken link (the same URLs return 200 without login in the CI link check). No sideways scroll: swiping left and right on my phone did not move the page (Dec 1). |
 | **Keyboard only:** Tab from the top through the skip link, navigation, profile links and project links | passed (Dec 1): reached and opened every link by keyboard with no problems |
 | **Open the links by hand** (laptop): demo, repo, PR #7, SPEC.md, LinkedIn | passed (Dec 1), during the keyboard check |
 | Screen reader pass | not run yet |
