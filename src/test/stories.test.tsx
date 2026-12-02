@@ -38,11 +38,12 @@ describe.each(layouts)('Layout %s', (_name, Layout) => {
     }
   });
 
-  it('Story 3: the group case study has a "my part" section and is labelled unfinished', () => {
+  it('Story 3: the group case study has a "my part" section and its real status', () => {
     render(<Layout />);
-    const group = screen.getByRole('article', { name: 'Bench & Bolt repair queue' });
+    const group = screen.getByRole('article', { name: 'IS218 Group Customer Studio' });
     expect(group).toHaveTextContent(/my part/i);
-    expect(group).toHaveTextContent(/in progress/i);
+    expect(group).toHaveTextContent(/planned/i);
+    expect(group).toHaveTextContent(/nothing has been built/i);
   });
 
   it('Story 4: résumé, GitHub and LinkedIn are reachable from the first screen', () => {
@@ -72,13 +73,38 @@ describe('navigation', () => {
     expect(routeFromHash('#/resume')).toBe('resume');
   });
 
-  it('keyboard: first Tab reaches the skip link, then the layout switcher', async () => {
+  it('keyboard: first Tab reaches the skip link, then the site navigation', async () => {
     render(<App />);
     const user = userEvent.setup();
     await user.tab();
     expect(screen.getByRole('link', { name: /skip to content/i })).toHaveFocus();
     await user.tab();
-    expect(screen.getByRole('link', { name: /layout a/i })).toHaveFocus();
+    expect(screen.getByRole('link', { name: /^work$/i })).toHaveFocus();
+  });
+
+  it('Layout A is the main site; B is labelled as the option not chosen', () => {
+    window.location.hash = '';
+    const { unmount } = render(<App />);
+    expect(screen.getByRole('heading', { name: 'What I built, and how I checked it' })).toBeInTheDocument();
+    expect(screen.queryByRole('note')).not.toBeInTheDocument();
+    unmount();
+    window.location.hash = '#/b';
+    render(<App />);
+    expect(screen.getByRole('note')).toHaveTextContent(/not chosen/i);
+    window.location.hash = '';
+  });
+
+  it('contact offers the NJIT email and LinkedIn', () => {
+    render(<LayoutA />);
+    const contact = screen.getByRole('region', { name: 'Contact' });
+    expect(within(contact).getByRole('link', { name: /tm572@njit\.edu/ })).toHaveAttribute(
+      'href',
+      'mailto:tm572@njit.edu',
+    );
+    expect(within(contact).getByRole('link', { name: /linkedin/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('linkedin.com/in/'),
+    );
   });
 
   it('the résumé page lists experience, education and skills', () => {
@@ -95,7 +121,7 @@ describe.each(layouts)('Layout %s extras', (_name, Layout) => {
   it('has a contact section and the A/B comparison with both references', () => {
     render(<Layout />);
     expect(screen.getByRole('heading', { name: 'Contact' })).toBeInTheDocument();
-    expect(screen.getByText(/two layouts, same content/i)).toBeInTheDocument();
+    expect(screen.getByText(/same content/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /brittanychiang\.com/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /github actions run page/i })).toBeInTheDocument();
   });

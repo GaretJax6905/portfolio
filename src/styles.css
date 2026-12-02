@@ -183,3 +183,7 @@ html:has(.theme-a) { background: #0a0e17; }
 .theme-a .missing { color: var(--warn); }
 .theme-a a:focus-visible, .theme-a button:focus-visible { outline-color: var(--neon); }
 @media (prefers-reduced-motion: reduce) { .theme-a .a-card { transition: none; } }
+
+/* Review 3: A is the chosen layout; the nav sits to the right without the old draft flag. */
+.topbar > a:first-of-type { margin-left: auto; }
+.not-chosen { margin: 0 0 1rem; padding: .6rem .9rem; border: 1px dashed var(--warn); border-radius: 6px; font-size: .95rem; }

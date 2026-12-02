@@ -48,8 +48,7 @@ export const profile = {
     repo: { label: 'This site’s code', href: `${GITHUB}/portfolio` },
     linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/thomas-moylan-7b7b10258/' },
   },
-  // TODO(Tom): choose a public contact address (not your work email unless you mean to).
-  email: '',
+  email: 'tm572@njit.edu',
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -59,7 +58,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'RPS Chaos',
     status: 'working',
     summary:
-      'Rock Paper Scissors as a boss-rush arcade game: five bosses, a pattern-learning final boss (ORACLE), online rooms, and accounts that save every finished run.',
+      'Rock Paper Scissors as a boss-rush arcade game: five bosses, a pattern-learning final boss (ORACLE), online rooms, and accounts that save every finished run to your private dashboard.',
     problem:
       'Turn a small class lab into a game people replay, with an AI opponent that is fair: it must not be able to see your move.',
     decisions: [
@@ -69,36 +68,44 @@ export const caseStudies: CaseStudy[] = [
     ],
     myPart: 'Solo project. I designed the game, directed the coding agent, reviewed its changes and wrote the plan.',
     aiUse: {
-      draft: 'A coding agent wrote most of the first versions of the bosses, rooms and front end, and the first accounts slice.',
+      draft:
+        'A coding agent wrote most of the first versions of the bosses, rooms and front end, the accounts slice, and the account settings page.',
       checked:
-        'I check each change against automated tests and by playing it. For accounts I made the agent prove two risks I predicted: a finished run must save only once, and the browser must not be able to send its own score.',
+        'I check each change against automated tests and by playing it. I predicted the agent would miss two things: saving a finished run only once, and signing out other devices after a password change. I also caught that the agent had left one branch committed but never pushed, and that free hosting wiped saved runs on every redeploy.',
       result:
-        'Both are now tests that pass: a unique run id per account blocks double saves, and the server computes the score from its own game state.',
+        'My prediction was wrong on both: each is now a passing test. I rebuilt and pushed the missing branch, moved hosting to a paid instance with a persistent disk, and confirmed by hand that a saved run survives a redeploy.',
     },
     checks: [
       {
-        name: '124 unit, API and account tests (pytest)',
+        name: '140 unit, API and account tests (pytest)',
         result: 'passed',
-        date: 'Nov 20, 2026',
+        date: 'Dec 1, 2026',
         href: `${GITHUB}/rps-chaos/tree/main/tests`,
       },
       {
-        name: 'Account journey: sign up → finish a run → saved once → reopen after restart → sign out',
+        name: 'Wrong password, second user’s access, expired session and repeated save',
         result: 'passed',
-        date: 'Nov 20, 2026',
-        href: `${GITHUB}/rps-chaos/blob/main/tests/test_accounts.py`,
+        date: 'Dec 1, 2026',
+        href: `${GITHUB}/rps-chaos/blob/main/tests/test_account_maintenance.py`,
       },
       {
-        name: 'GitHub Actions on every push (includes 8 Playwright browser journeys)',
+        name: 'GitHub Actions on pull request #7 (includes 9 Playwright browser journeys)',
         result: 'passed',
-        href: `${GITHUB}/rps-chaos/actions/workflows/python.yml`,
+        date: 'Dec 1, 2026',
+        href: `${GITHUB}/rps-chaos/pull/7`,
       },
-      { name: 'Account journey in a real browser on the live site', result: 'not run yet' },
+      {
+        name: 'By hand on the live site: sign out, reopen in incognito, redeploy, sign in, saved run still there',
+        result: 'passed',
+        date: 'Dec 1, 2026',
+        href: `${GITHUB}/rps-chaos/blob/main/SPEC.md#3--integrated-build`,
+      },
+      { name: 'Peer review by a classmate', result: 'not run yet' },
     ],
     limits: [
-      'Free hosting: the first visit after a quiet spell takes 30–60 seconds to wake up.',
-      'Saved runs live in SQLite on a free host, so they reset when the site redeploys. A hosted database is next.',
-      'Changing your name or password and CSRF protection are not built yet.',
+      'Only Boss Ladder runs are saved. Endless, same-device and online games still work but are not scored to your account.',
+      'No password recovery or email: if you forget your password, the account cannot be recovered yet.',
+      'One server with a SQLite file on a persistent disk: fine for a class demo, not built to scale.',
     ],
     learned:
       'Putting the rules on the server made the agent’s mistakes easy to catch, because the tests talk to one API instead of the UI.',
@@ -107,26 +114,26 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Repository', href: `${GITHUB}/rps-chaos` },
       { label: 'Latest checks', href: `${GITHUB}/rps-chaos/actions/workflows/python.yml` },
       { label: 'Project record (SPEC.md)', href: `${GITHUB}/rps-chaos/blob/main/SPEC.md` },
-      { label: 'Accounts pull request #6', href: `${GITHUB}/rps-chaos/pull/6` },
+      { label: 'Account settings pull request #7', href: `${GITHUB}/rps-chaos/pull/7` },
     ],
   },
   {
-    id: 'bench-and-bolt',
+    id: 'group-studio',
     kind: 'Group project',
-    title: 'Bench & Bolt repair queue',
-    status: 'in progress',
-    summary: 'A repair-request queue for a customer scenario, built with a classmate for the IS218 group studio.',
-    problem: 'Let a small repair shop take requests, see the queue and update each job’s status.',
-    decisions: ['Slices are split by owner so each part can be reviewed by the other person.'],
-    // TODO(Tom): replace with your actual slice and your teammate's once agreed.
-    myPart: 'To confirm with my teammate. This section will name my slice, my teammate’s slice and who reviewed each.',
+    title: 'IS218 Group Customer Studio',
+    status: 'planned',
+    summary:
+      'The required IS218 group project: a small app for a real customer scenario, built by a team that splits the work into owned slices.',
+    problem: 'Not chosen yet. The team picks a customer and 3–5 user stories first.',
+    decisions: ['Not started. As of Dec 1, 2026 no team or customer is set, so nothing has been built.'],
+    myPart: 'Not assigned yet. This section will name my slice, my teammates’ slices and who reviewed each.',
     aiUse: {
       draft: 'Not started.',
       checked: 'Not started.',
       result: 'Planned.',
     },
     checks: [{ name: 'Customer story checks', result: 'not run yet' }],
-    limits: ['No shared repository link yet. Current progress only; nothing here is finished.'],
+    limits: ['Nothing to show yet. I am listing it so the status is honest, not hidden.'],
     learned: 'Planned: added after the first working slice.',
     links: [],
   },
@@ -225,7 +232,7 @@ export const directions = {
     },
   ],
   leaning:
-    'Leaning A for scannability, but keeping B’s “AI draft → review → checks” order inside A’s cards. Final choice after the Nov 18 peer test.',
+    'Chosen: A. My reader is a small-team hiring manager who scans for a demo and code first. A keeps my name, résumé, GitHub, LinkedIn and email in view while they scroll, and each card puts its demo link right under the title. I kept B’s “AI draft → what I checked → result” order inside A’s cards, because how I check AI work is my main promise. B stays linked here as the option I did not choose.',
   persuasion: [
     'Evidence before claims: every project card links a demo, code or check result. Limit: a link only helps if the reader clicks it.',
     'Honest status badges (working / in progress / planned). Limit: “in progress” items can read as weaker, so they stay short.',

@@ -2,8 +2,8 @@
 
 ## Status
 
-- Stage: Review 2 · First working slice. Draft site built with two layouts; peer test on Nov 18 still to do.
-- Live: https://garetjax6905.github.io/portfolio/ (after the first Pages deploy)
+- Stage: Review 3 · Integrated build. Layout A chosen; RPS Chaos case study current as of Dec 1; group project labelled not started.
+- Live: https://garetjax6905.github.io/portfolio/
 - Stack: Vite + React + TypeScript, deployed to GitHub Pages. Built with a coding
   agent; I review and test what it produces.
 
@@ -144,3 +144,67 @@ Record it with the **Peer review observation** issue template, make one change, 
 - **Checked:** `npm test` 20/20 passed; `tsc` passed; production build passed; headless Chromium
   screenshots at 1280px and 375px with no sideways scroll. **Not run:** axe contrast in a real browser,
   screen reader pass.
+
+## 3 · Integrated build
+
+- **Site:** https://garetjax6905.github.io/portfolio/ · **Repo:** https://github.com/GaretJax6905/portfolio
+- **Change:** [pull request #1](https://github.com/GaretJax6905/portfolio/pull/1): what changed, what
+  was checked, and what's next.
+
+### Layout decision: A · Grid & evidence
+
+**Chosen: A.** My reader is a small-team hiring manager who hires from GitHub and side projects. They
+scan for a demo and code before reading a case study. A fits that reader because:
+
+- the sticky left column keeps my name, résumé, GitHub, LinkedIn and email on screen while they scroll;
+- each card puts **Play the demo / Repository / Latest checks** directly under the title;
+- the "evidence at a glance" strip is counted from the case studies, so the numbers can't drift.
+
+From B, I kept the **"AI draft → what I checked → result"** order inside every A card, because how I
+check AI work is my main promise. B is still reachable from "About this layout", labelled
+**not chosen**, so the comparison stays visible. The top bar is now just **Work · Résumé**.
+
+**Wording for this reader:** short, practical sentences; status badges that say *working*, *planned*
+or *not run yet* instead of hiding gaps; every claim on a card links to a demo, code or check.
+
+### What the site now shows
+
+| Required | Where | Status |
+|---|---|---|
+| Creative case study (RPS Chaos) | First card | Updated Dec 1: account settings, password change signs out other devices, CSRF, persistent disk, 140 tests, PR #7, live redeploy check |
+| Group case study | Second card | **Honest status: not started.** No team or customer as of Dec 1, 2026; labelled *planned*. The made-up "Bench & Bolt" placeholder was removed. |
+| What I personally built | "My part" on every card | RPS Chaos solo; lab script mine; group slice not assigned yet |
+| Résumé | `#/resume`, linked from the first screen | Draft, printable |
+| GitHub and LinkedIn | Left column and Contact | Both live links |
+| Email | Left column and Contact | `tm572@njit.edu` (NJIT), alongside LinkedIn |
+| Working project links | RPS Chaos card + "Other work" | Link checker runs in CI on every push |
+
+### Claims I can support
+
+Every RPS Chaos claim links to its evidence: the test files, PR #7 with its passing Actions run, and
+SPEC.md section 3 for the hand check. Removed claims that were no longer true ("saved runs reset on
+redeploy", "account maintenance and CSRF not built"). No metrics, testimonials or endorsements.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `npm test`: 22 tests (stories 1–4 in both layouts, same projects in both, A is the main site, B labelled not chosen, NJIT email + LinkedIn in Contact, keyboard skip link → nav, résumé sections, no empty links) | passed (Dec 1, local) |
+| axe-core accessibility scan of A, B and résumé (jsdom) | passed, 0 violations |
+| `npm run typecheck` and `npm run build` | passed |
+| `npm run check:links` in GitHub Actions | see PR #1's checks |
+| **On my phone:** open the site and tap the profile links | passed with a note (Dec 1): the links open. LinkedIn and GitHub showed their own sign-in prompts on mobile; that is the sites' login wall, not a broken link (the same URLs return 200 without login in the CI link check). Sideways scroll at phone width was checked earlier in headless Chromium at 375px (Nov 20). |
+| **Keyboard only:** Tab from the top through the skip link, navigation, profile links and project links | passed (Dec 1): reached and opened every link by keyboard with no problems |
+| **Open the links by hand** (laptop): demo, repo, PR #7, SPEC.md, LinkedIn | passed (Dec 1), during the keyboard check |
+| Screen reader pass | not run yet |
+
+### Still to do (labelled honestly)
+
+- **Peer task:** not run yet. Planned for Review 4 with the "Peer review observation" issue template:
+  "Find my individual project, tell me what I did in the group project, then find my code, résumé and
+  professional profiles."
+- **Group project:** form the team, choose the customer and stories, then replace the placeholder card.
+- **Phone follow-up:** LinkedIn and GitHub ask phone visitors to sign in. Consider a short "View on
+  GitHub (no login needed on desktop)" hint, or a résumé PDF so a phone reader never hits a login wall.
+- **Lab script:** a cleaned public version (no keys, serials or hostnames) is still planned.
+- The full career reflection stays private in Canvas, not on this site.

@@ -15,7 +15,7 @@ export function Contact() {
 export function CompareNote() {
   return (
     <details className="compare">
-      <summary>About this draft: two layouts, same content</summary>
+      <summary>About this layout: why A, compared with B (same content)</summary>
       <p>
         <strong>Promise:</strong> {directions.promise}
       </p>
