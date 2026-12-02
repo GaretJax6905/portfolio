@@ -162,6 +162,44 @@ export const caseStudies: CaseStudy[] = [
     learned: 'Small, rerunnable sections are easier to trust than one long script.',
     links: [],
   },
+  {
+    id: 'network-slowdown',
+    kind: 'Work project',
+    title: 'Campus internet slowdown: stopping background update downloads',
+    status: 'in progress',
+    summary:
+      'Since early November 2026, campus internet dropped from about 800 Mbps to 7–10 Mbps whenever classes started. I traced most of it to lab computers downloading Windows updates in the background, and built a USB toolkit to measure and stop it.',
+    problem:
+      'Lab computers run Deep Freeze, which wipes every change on reboot. Each time a class started, hundreds of PCs began the same multi-gigabyte update downloads again, because the progress from the last session had been erased.',
+    decisions: [
+      'Measure before changing anything: speed tests through the day, firewall logs, and a read-only report on each PC showing what it was downloading and from where.',
+      'Fix each PC in a fixed order: unfreeze it, fully update it (Windows, Dell, apps), pause automatic and background updates, record its IP and MAC address, then refreeze it.',
+      'Stop the other background downloaders too (Edge, Microsoft Store, Dell Command | Update), not just Windows Update.',
+      'Small single-purpose batch files on a USB, each saving its report back to the USB, so any technician can run them room by room.',
+    ],
+    myPart:
+      'I ran the speed tests, collected the per-PC reports, update and patch the lab PCs room by room, and directed the scripts. I work with two IT colleagues on the network side.',
+    aiUse: {
+      draft:
+        'AI wrote the batch scripts from my requirements: a pause script (automatic updates off by policy, pause date pushed out to 2035), a script that stops Edge, Store and Dell auto-downloads, and read-only scripts that report pending updates and active downloads.',
+      checked:
+        'I ran them on lab PCs and compared the reports before and after. The data overturned an early assumption: browser downloads were a small share, and about 90% came from Windows Update payloads of roughly 4.5 GB that restarted on every boot.',
+      result:
+        'Background downloads are stopped on the PCs I have finished. Most of room 4101 is done; the rest of the labs are in progress.',
+    },
+    checks: [
+      { name: 'Per-PC download reports from two labs (12 and 25 PCs) analyzed', result: 'passed', date: 'Nov 2026' },
+      { name: 'Edge, Store and Dell auto-downloads stopped after the script', result: 'passed', date: 'Nov 2026' },
+      { name: 'Class-start internet speed back to normal across campus', result: 'not run yet' },
+    ],
+    limits: [
+      'Scripts and logs are not public: they run on college systems.',
+      'Work in progress: about six PCs per weekend, so the campus-wide before-and-after measurement is still to come.',
+    ],
+    learned:
+      'Measure first. The fix I would have guessed (blocking browser updates) was a small part of the problem; the per-PC reports showed where the traffic really came from.',
+    links: [],
+  },
 ];
 
 export const otherWork: Link[] = [
@@ -172,7 +210,7 @@ export const otherWork: Link[] = [
 ];
 
 export const resume = {
-  // TODO(Tom): check every bullet is accurate.
+  // Checked by Tom, Dec 1, 2026.
   experience: [
     {
       title: 'Technical Support Specialist, Academic Computing',
@@ -182,6 +220,7 @@ export const resume = {
         'Deploy and maintain software on student lab computers, including Autodesk, Office LTSC, developer tools and virtual machines on new Dell all-in-ones.',
         'Joined lab computers to the college lab domain and moved the labs from SmartShield to Deep Freeze Enterprise.',
         'Locked down Windows 11 lab machines so standard users cannot install software without admin approval.',
+        'Traced class-start campus internet slowdowns (about 800 Mbps down to 7–10 Mbps) to background update downloads on lab PCs, and built a USB script toolkit to measure them and pause automatic updates room by room.',
         'Resolve help desk tickets, run the loaner device program and redeploy computers across campus.',
         'Supervised part-time lab staff and co-write the monthly IT operations report.',
       ],
