@@ -10,9 +10,16 @@ const urls = [...new Set([...src.matchAll(/https:\/\/[^\s'`"]+/g)].map((m) => m[
 let failed = 0;
 
 // A 5xx is the host having a bad moment, not a broken link: retry twice before failing.
+// GitHub throttles bots on its file pages (503 from Actions runners), so check a
+// file link through raw.githubusercontent.com: same repo, branch and path.
+function probeUrl(url) {
+  const m = url.split('#')[0].match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
+  return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}` : url.split('#')[0];
+}
+
 async function fetchWithRetry(url, tries = 3) {
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(90_000) });
+    const res = await fetch(probeUrl(url), { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(90_000) });
     if (res.status < 500 || attempt >= tries) return res;
     console.log(`retry ${res.status} ${url} (attempt ${attempt} of ${tries})`);
     await new Promise((r) => setTimeout(r, 5_000 * attempt));
