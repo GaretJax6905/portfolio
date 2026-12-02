@@ -55,7 +55,7 @@ export function ProfileLinks() {
       </li>
       <li>
         {profile.email ? (
-          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={`mailto:${profile.email}`}>Email ({profile.email})</a>
         ) : (
           <span className="missing">Email (not added yet)</span>
         )}
