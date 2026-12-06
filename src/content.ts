@@ -121,21 +121,44 @@ export const caseStudies: CaseStudy[] = [
     id: 'group-studio',
     kind: 'Group project',
     title: 'IS218 Group Customer Studio',
-    status: 'planned',
+    status: 'in progress',
     summary:
-      'The required IS218 group project: a small app for a real customer scenario, built by a team that splits the work into owned slices.',
-    problem: 'Not chosen yet. The team picks a customer and 3–5 user stories first.',
-    decisions: ['Not started. As of Dec 1, 2026 no team or customer is set, so nothing has been built.'],
-    myPart: 'Not assigned yet. This section will name my slice, my teammates’ slices and who reviewed each.',
+      'Bench & Bolt: a repair-inquiry queue for a simulated bike-shop customer, built with a teammate (Mo) in Flask + SQLite. Fictional customer, synthetic data.',
+    problem:
+      'Repair requests arrive on paper scraps and in messages and get lost. The shop coordinator needs one queue with an honest status: Pending review, Accepted, Declined, Completed.',
+    decisions: [
+      'Chose staff intake (Option A) over a public rider form: it fixes lost requests fastest and avoids building sign-in and permissions. Agreed with the simulated customer.',
+      'Four stories: capture, decide, complete (enforced on the server), and the same status everywhere after a restart.',
+      'Status rules live on the server and in the database: only lowercase canonical statuses are stored, and a skipped step is rejected without changing the record.',
+    ],
+    myPart:
+      'I own the intake slice: the request form, validation (a small validator-strategy list), the receipt page and saving to SQLite, plus the tests. I also wrote the acceptance tests for my teammate Mo’s status-change slice as his reviewer. Mo owns accept / decline / complete.',
     aiUse: {
-      draft: 'Not started.',
-      checked: 'Not started.',
-      result: 'Planned.',
+      draft: 'A coding agent drafted the intake code, tests and spec from the course’s customer kit.',
+      checked:
+        'I reviewed the spec and asked for changes: agree the route contract first, canonical lowercase statuses, a shared next-step helper, an inline error banner for rejected changes, and a documented sort order.',
+      result:
+        'Intake slice working: 27 tests pass in CI and 10 keyboard and phone-width checks pass. Mo’s slice and the real classmate review are still in progress.',
     },
-    checks: [{ name: 'Customer story checks', result: 'not run yet' }],
-    limits: ['Nothing to show yet. I am listing it so the status is honest, not hidden.'],
-    learned: 'Planned: added after the first working slice.',
-    links: [],
+    checks: [
+      { name: 'Intake and restart tests (pytest, CI)', result: 'passed', date: 'Dec 6, 2026', href: `${GITHUB}/bench-and-bolt-studio/actions` },
+      { name: 'Keyboard and 375 px phone checks (Playwright)', result: 'passed', date: 'Dec 6, 2026', href: `${GITHUB}/bench-and-bolt-studio/blob/main/checks/a11y_check.py` },
+      { name: 'Status-change rules (Mo’s slice)', result: 'not run yet' },
+      { name: 'Real classmate review and retest', result: 'not run yet' },
+    ],
+    limits: [
+      'Runs locally for one trusted coordinator; it has no sign-in, so it must not be hosted publicly as is.',
+      'The customer is a course simulation, not a real client.',
+    ],
+    learned:
+      'Writing my teammate’s acceptance tests before his code exists made us pin down the route contract early instead of discovering mismatches at integration.',
+    links: [
+      { label: 'Repository', href: `${GITHUB}/bench-and-bolt-studio` },
+      { label: 'Project record', href: 'https://garetjax6905.github.io/bench-and-bolt-studio/' },
+      { label: 'My intake code (validation.py)', href: `${GITHUB}/bench-and-bolt-studio/blob/main/benchbolt/validation.py` },
+      { label: 'My tests (test_intake.py)', href: `${GITHUB}/bench-and-bolt-studio/blob/main/tests/test_intake.py` },
+      { label: 'Spec and team plan', href: `${GITHUB}/bench-and-bolt-studio/blob/main/SPEC.md` },
+    ],
   },
   {
     id: 'lab-setup',

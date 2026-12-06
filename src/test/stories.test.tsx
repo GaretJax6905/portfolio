@@ -42,8 +42,12 @@ describe.each(layouts)('Layout %s', (_name, Layout) => {
     render(<Layout />);
     const group = screen.getByRole('article', { name: 'IS218 Group Customer Studio' });
     expect(group).toHaveTextContent(/my part/i);
-    expect(group).toHaveTextContent(/planned/i);
-    expect(group).toHaveTextContent(/nothing has been built/i);
+    expect(group).toHaveTextContent(/in progress/i);
+    expect(group).toHaveTextContent(/I own the intake slice/i);
+    expect(within(group).getByRole('link', { name: /my intake code/i })).toHaveAttribute(
+      'href',
+      'https://github.com/GaretJax6905/bench-and-bolt-studio/blob/main/benchbolt/validation.py',
+    );
   });
 
   it('Story 4: résumé, GitHub and LinkedIn are reachable from the first screen', () => {

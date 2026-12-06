@@ -2,7 +2,7 @@
 
 ## Status
 
-- Stage: Review 3 · Integrated build. Layout A chosen; RPS Chaos case study current as of Dec 1; group project labelled not started.
+- Stage: Review 4 · Improve and hand off (peer review requested from Mo, pending). Layout A chosen; RPS Chaos case study current as of Dec 1; group project labelled not started.
 - Live: https://garetjax6905.github.io/portfolio/
 - Stack: Vite + React + TypeScript, deployed to GitHub Pages. Built with a coding
   agent; I review and test what it produces.
@@ -209,3 +209,47 @@ redeploy", "account maintenance and CSRF not built"). No metrics, testimonials o
   GitHub (no login needed on desktop)" hint, or a résumé PDF so a phone reader never hits a login wall.
 - **Lab script:** a cleaned public version (no keys, serials or hostnames) is still planned.
 - The full career reflection stays private in Canvas, not on this site.
+
+## 4 · Improve and hand off
+
+- **Site:** https://garetjax6905.github.io/portfolio/ · **Repo:** https://github.com/GaretJax6905/portfolio
+  · **CI:** [Pages build and link check](https://github.com/GaretJax6905/portfolio/actions)
+
+### Peer task (reviewer: Mo, IS218 classmate)
+
+**Status: requested Dec 6, 2026, not run yet.** I will link Mo's issue, my change and his retry here.
+
+Task given, without coaching:
+
+> Open https://garetjax6905.github.io/portfolio/. Without asking me: (1) find the part of the
+> group project that I personally built and open my code for it; (2) open my résumé, GitHub and
+> LinkedIn. Open a GitHub issue (the "Peer review observation" template) with what you found,
+> where you got stuck and anything confusing.
+
+- Reviewer's issue: _pending_
+- Meaningful change made from it: _pending_
+- Reviewer's retry result: _pending_
+
+### Change made before the review (Dec 6): group case study updated
+
+The group card said *planned, nothing built* as of Dec 1. The team now exists, so it shows the real
+project, **Bench & Bolt** (with Mo, simulated customer, synthetic data). It says *in progress* and names
+**my part** (the intake slice and the acceptance tests I wrote for Mo's slice). It links straight to my
+code (`validation.py`) and tests, and lists Mo's slice and the classmate review as *not run yet*.
+This is a self-made update to keep the case study accurate, **not** the peer-review change.
+
+### Checks run (Dec 6, 2026, local)
+
+| Check | Result |
+|---|---|
+| `npm test`: 22 tests; Story 3 now checks that the group card says *in progress*, names my slice and links my intake code | passed |
+| `npm run typecheck` and `npm run build` | passed |
+| Link check in GitHub Actions on push | see the Actions run for this commit |
+
+### Still to test (labeled)
+
+- The real peer task above, my change from it, and the retry.
+- Screen-reader pass (not run yet).
+- Update the group card again as Mo's slice and the team's peer review land.
+- The full career reflection stays private in Canvas.
+
