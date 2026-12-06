@@ -2,7 +2,7 @@
 
 ## Status
 
-- Stage: Review 4 · Improve and hand off (peer review requested from Mo, pending). Layout A chosen; RPS Chaos case study current as of Dec 1; group project labelled not started.
+- Stage: Review 4 · Improve and hand off (peer review requested from Mo, pending). Layout A chosen; RPS Chaos case study current as of Dec 1; group case study (Bench & Bolt) updated Dec 6, in progress.
 - Live: https://garetjax6905.github.io/portfolio/
 - Stack: Vite + React + TypeScript, deployed to GitHub Pages. Built with a coding
   agent; I review and test what it produces.
