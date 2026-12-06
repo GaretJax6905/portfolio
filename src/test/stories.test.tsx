@@ -60,7 +60,7 @@ describe.each(layouts)('Layout %s', (_name, Layout) => {
       'https://github.com/GaretJax6905',
     );
     // LinkedIn must be either a real link or an honest "not added yet" label, never a dead link.
-    expect(within(links).getByText(/linkedin/i)).toBeInTheDocument();
+    expect(within(links).getByRole('link', { name: /^linkedin/i })).toBeInTheDocument();
   });
 
   it('shows the same projects as the other layout', () => {

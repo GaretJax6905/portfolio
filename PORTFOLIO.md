@@ -217,7 +217,9 @@ redeploy", "account maintenance and CSRF not built"). No metrics, testimonials o
 
 ### Peer task (reviewer: Mo, IS218 classmate)
 
-**Status: requested Dec 6, 2026, not run yet.** I will link Mo's issue, my change and his retry here.
+**Status: first pass done Dec 6, 2026; retry pending.** Mo's issue says the first pass was an
+*"AI-assisted walkthrough on Mo's behalf"*, so it is recorded as that. The retry is to be done by
+Mo himself, by hand.
 
 Task given, without coaching:
 
@@ -226,9 +228,25 @@ Task given, without coaching:
 > LinkedIn. Open a GitHub issue (the "Peer review observation" template) with what you found,
 > where you got stuck and anything confusing.
 
-- Reviewer's issue: _pending_
-- Meaningful change made from it: _pending_
-- Reviewer's retry result: _pending_
+- **Reviewer's issue:** [#3](https://github.com/GaretJax6905/portfolio/issues/3). Task 1 worked: the
+  Bench & Bolt card was found, and *My intake code (validation.py)* opened the right file. Résumé and
+  GitHub opened. **Friction:** (1) the résumé page told readers to use *Print → Save as PDF*, with no
+  file to download; (2) LinkedIn showed a sign-in prompt with no warning.
+- **Meaningful change made from it:**
+  - A real PDF, `public/Thomas-Moylan-Resume.pdf`, generated from the résumé page's print stylesheet
+    (`scripts/resume_pdf.py`, 2 pages, Letter). The résumé page now leads with **Download résumé (PDF)**,
+    and the first-screen profile links include **Résumé (PDF)**. Both use the `download` attribute.
+    The "Print → Save as PDF" note is gone.
+  - Next to LinkedIn: *"(LinkedIn may ask you to sign in)"*. It's hidden when printing.
+  - Also corrected while I was there: the résumé's RPS Chaos test count (115 → 150, including 10
+    real-browser journeys, as of Dec 6).
+- **Checks for the change (Dec 6):** new `src/test/peer-review-fixes.test.tsx` (the PDF link is labeled,
+  has `download`, the "Save as PDF" text is gone, the file is in `public/`, and the LinkedIn note is
+  shown). Story 4's LinkedIn check now targets the link itself. `npm test` **25/25**,
+  `npm run typecheck` and `npm run build` pass, and `dist/` contains the PDF. I extracted the PDF text
+  and confirmed it matches the résumé page.
+- **Reviewer's retry result:** _pending. Mo repeats the same path and checks he can get the résumé file
+  directly._
 
 ### Change made before the review (Dec 6): group case study updated
 
@@ -243,12 +261,14 @@ This is a self-made update to keep the case study accurate, **not** the peer-rev
 | Check | Result |
 |---|---|
 | `npm test`: 22 tests; Story 3 now checks that the group card says *in progress*, names my slice and links my intake code | passed |
+| After the #3 fix: `npm test` 25 tests (3 new for the PDF and LinkedIn note), typecheck, build | passed |
 | `npm run typecheck` and `npm run build` | passed |
 | Link check in GitHub Actions on push | see the Actions run for this commit |
 
 ### Still to test (labeled)
 
-- The real peer task above, my change from it, and the retry.
+- Mo's own hands-on retry of the peer task above.
+- Regenerate the PDF whenever the résumé changes (`scripts/resume_pdf.py`).
 - Screen-reader pass (not run yet).
 - Update the group card again as Mo's slice and the team's peer review land.
 - The full career reflection stays private in Canvas.

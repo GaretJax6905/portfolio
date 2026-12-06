@@ -1,11 +1,15 @@
 import { caseStudies, profile, resume } from './content';
-import { ProfileLinks } from './components/Shared';
+import { ProfileLinks, RESUME_PDF } from './components/Shared';
 
 export default function Resume() {
   const rps = caseStudies[0];
   return (
     <article className="resume" aria-labelledby="resume-title">
-      <p className="draft-note">Draft résumé — use your browser’s Print → Save as PDF for a file.</p>
+      <p className="resume-download">
+        <a href={RESUME_PDF} download="Thomas-Moylan-Resume.pdf">
+          Download résumé (PDF)
+        </a>
+      </p>
       <h1 id="resume-title">{profile.name}</h1>
       <p>{profile.role}</p>
       <ProfileLinks />
@@ -27,8 +31,8 @@ export default function Resume() {
       <section>
         <h3>{rps.title}</h3>
         <p>
-          {rps.summary} Flask API, vanilla JavaScript front end, 115 automated tests plus browser tests in GitHub
-          Actions.
+          {rps.summary} Flask API, vanilla JavaScript front end, 150 automated tests, including 10 real-browser
+          journeys, in GitHub Actions.
         </p>
       </section>
       <h2>Education</h2>

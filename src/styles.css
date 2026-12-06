@@ -84,9 +84,10 @@ main:focus { outline: none; }
 .resume h2 { border-bottom: 1px solid var(--line); padding-bottom: .2rem; margin-top: 1.5rem; }
 .resume h3 { margin: .75rem 0 0; font-size: 1.05rem; }
 .dates { color: var(--muted); margin: 0; }
-.draft-note { color: var(--warn); font-size: .85rem; }
+.resume-download a { font-weight: 600; }
+.link-note { font-size: .8rem; opacity: .8; }
 @media print {
-  .topbar, .skip, .draft-note { display: none; }
+  .topbar, .skip, .resume-download, .link-note { display: none; }
   .resume { padding: 0; }
   a { color: inherit; }
 }
