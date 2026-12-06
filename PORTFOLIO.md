@@ -2,7 +2,7 @@
 
 ## Status
 
-- Stage: Review 4 · Improve and hand off (peer review requested from Mo, pending). Layout A chosen; RPS Chaos case study current as of Dec 1; group case study (Bench & Bolt) updated Dec 6, in progress.
+- Stage: Review 4 · Improve and hand off (peer review, fix and hand retry by Mo complete Dec 6). Layout A chosen; RPS Chaos case study current as of Dec 1; group case study (Bench & Bolt) updated Dec 6, in progress.
 - Live: https://garetjax6905.github.io/portfolio/
 - Stack: Vite + React + TypeScript, deployed to GitHub Pages. Built with a coding
   agent; I review and test what it produces.
@@ -217,9 +217,8 @@ redeploy", "account maintenance and CSRF not built"). No metrics, testimonials o
 
 ### Peer task (reviewer: Mo, IS218 classmate)
 
-**Status: first pass done Dec 6, 2026; retry pending.** Mo's issue says the first pass was an
-*"AI-assisted walkthrough on Mo's behalf"*, so it is recorded as that. The retry is to be done by
-Mo himself, by hand.
+**Status: complete (Dec 6, 2026).** Mo's issue says the first pass was an *"AI-assisted walkthrough
+on Mo's behalf"*, so it is recorded as that. **Mo did the retry himself, by hand.**
 
 Task given, without coaching:
 
@@ -245,8 +244,9 @@ Task given, without coaching:
   shown). Story 4's LinkedIn check now targets the link itself. `npm test` **25/25**,
   `npm run typecheck` and `npm run build` pass, and `dist/` contains the PDF. I extracted the PDF text
   and confirmed it matches the résumé page.
-- **Reviewer's retry result:** _pending. Mo repeats the same path and checks he can get the résumé file
-  directly._
+- **Reviewer's retry result (Dec 6, by hand, Mo):** *"I retried this by hand and was able to download the
+  resume with no issues and easily save the PDF"* ([comment on #3](https://github.com/GaretJax6905/portfolio/issues/3)).
+  Resolved.
 
 ### Change made before the review (Dec 6): group case study updated
 
@@ -267,7 +267,6 @@ This is a self-made update to keep the case study accurate, **not** the peer-rev
 
 ### Still to test (labeled)
 
-- Mo's own hands-on retry of the peer task above.
 - Regenerate the PDF whenever the résumé changes (`scripts/resume_pdf.py`).
 - Screen-reader pass (not run yet).
 - Update the group card again as Mo's slice and the team's peer review land.
