@@ -31,6 +31,15 @@ export interface CaseStudy {
   limits: string[];
   learned: string;
   links: Link[];
+  /** Real peer review: the classmate's issue, what we changed, and what happened on their retry. */
+  peerReview?: {
+    issue: Link;
+    reviewer: string;
+    found: string;
+    changed: string;
+    fix: Link;
+    retry: string;
+  };
 }
 
 const GITHUB = 'https://github.com/GaretJax6905';
@@ -100,7 +109,12 @@ export const caseStudies: CaseStudy[] = [
         date: 'Dec 1, 2026',
         href: `${GITHUB}/rps-chaos/blob/main/SPEC.md#3--integrated-build`,
       },
-      { name: 'Peer review by a classmate', result: 'not run yet' },
+      {
+        name: 'Classmate review (issue #11): finished a run, signed out and back in, changed the display name; retried by hand after the fix',
+        result: 'passed',
+        date: 'Dec 6, 2026',
+        href: `${GITHUB}/rps-chaos/issues/11`,
+      },
     ],
     limits: [
       'Only Boss Ladder runs are saved. Endless, same-device and online games still work but are not scored to your account.',
@@ -115,13 +129,26 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Latest checks', href: `${GITHUB}/rps-chaos/actions/workflows/python.yml` },
       { label: 'Project record (SPEC.md)', href: `${GITHUB}/rps-chaos/blob/main/SPEC.md` },
       { label: 'Account settings pull request #7', href: `${GITHUB}/rps-chaos/pull/7` },
+      { label: 'Classmate review (issue #11)', href: `${GITHUB}/rps-chaos/issues/11` },
     ],
+    peerReview: {
+      issue: { label: 'Issue #11', href: `${GITHUB}/rps-chaos/issues/11` },
+      reviewer:
+        'Mo, an IS218 classmate. His first pass was an AI-assisted walkthrough on his behalf (the issue says so); he did the retry himself, by hand.',
+      found:
+        'The save worked: after signing out and back in, the same run was on the dashboard, and the new display name showed with it. The friction was the Game over screen: it only offered Try again and Menu, so there was no way to tell the run had been saved without going Menu → My runs.',
+      changed:
+        'The Game over and Champion screens now show the server’s save result: “Saved to My runs” with a My runs button, or “Not saved: sign in to keep your runs” with a Sign in button when signed out. A new browser test covers it.',
+      fix: { label: 'Commit 3e6b6e9', href: `${GITHUB}/rps-chaos/commit/3e6b6e9` },
+      retry:
+        'Mo redid the same task by hand: the end screen said “Saved to My runs”, and the button took him to the dashboard with the run he had just played. Issue closed as resolved.',
+    },
   },
   {
     id: 'group-studio',
     kind: 'Group project',
     title: 'IS218 Group Customer Studio',
-    status: 'in progress',
+    status: 'working',
     summary:
       'Bench & Bolt: a repair-inquiry queue for a simulated bike-shop customer, built with a teammate (Mo) in Flask + SQLite. Fictional customer, synthetic data.',
     problem:
@@ -132,33 +159,110 @@ export const caseStudies: CaseStudy[] = [
       'Status rules live on the server and in the database: only lowercase canonical statuses are stored, and a skipped step is rejected without changing the record.',
     ],
     myPart:
-      'I own the intake slice: the request form, validation (a small validator-strategy list), the receipt page and saving to SQLite, plus the tests. I also wrote the acceptance tests for my teammate Mo’s status-change slice as his reviewer. Mo owns accept / decline / complete.',
+      'I own the intake slice: the request form, validation (a small validator-strategy list), the receipt page and saving to SQLite, plus the tests. I wrote the acceptance tests for my teammate Mo’s status-change slice before his code existed, then reviewed and merged his pull request #2 (accept / decline / complete, the ALLOWED_TRANSITIONS rules and status history). I also made the fixes from our classmate’s review.',
     aiUse: {
       draft: 'A coding agent drafted the intake code, tests and spec from the course’s customer kit.',
       checked:
         'I reviewed the spec and asked for changes: agree the route contract first, canonical lowercase statuses, a shared next-step helper, an inline error banner for rejected changes, and a documented sort order.',
       result:
-        'Intake slice working: 27 tests pass in CI and 10 keyboard and phone-width checks pass. Mo’s slice and the real classmate review are still in progress.',
+        'Integrated and handed off: 40 tests pass in CI, a 13-step browser journey passes across a real restart, and 10 keyboard and phone-width checks pass. A real classmate tried it, we fixed what confused him, and his retry passed.',
     },
     checks: [
-      { name: 'Intake and restart tests (pytest, CI)', result: 'passed', date: 'Dec 6, 2026', href: `${GITHUB}/bench-and-bolt-studio/actions` },
-      { name: 'Keyboard and 375 px phone checks (Playwright)', result: 'passed', date: 'Dec 6, 2026', href: `${GITHUB}/bench-and-bolt-studio/blob/main/checks/a11y_check.py` },
-      { name: 'Status-change rules (Mo’s slice)', result: 'not run yet' },
-      { name: 'Real classmate review and retest', result: 'not run yet' },
+      { name: '40 intake, status-rule and restart tests (pytest, CI)', result: 'passed', date: 'Dec 8, 2026', href: `${GITHUB}/bench-and-bolt-studio/actions` },
+      { name: 'Skipping a step (Pending review → Completed) is rejected with 409 and the record is unchanged', result: 'passed', date: 'Dec 8, 2026', href: `${GITHUB}/bench-and-bolt-studio/blob/main/tests/test_transitions.py` },
+      { name: 'Browser journey in Chrome: one request to Completed, a rejected skip, then a real app restart (13/13)', result: 'passed', date: 'Dec 8, 2026', href: `${GITHUB}/bench-and-bolt-studio/blob/main/checks/integrated_journey.py` },
+      { name: 'Keyboard and 375 px phone checks (10/10, Playwright)', result: 'passed', date: 'Dec 8, 2026', href: `${GITHUB}/bench-and-bolt-studio/blob/main/checks/a11y_check.py` },
+      { name: 'My review of Mo’s status-change pull request #2', result: 'passed', date: 'Dec 6, 2026', href: `${GITHUB}/bench-and-bolt-studio/pull/2` },
+      { name: 'Real classmate review and retest (issue #3)', result: 'passed', date: 'Dec 8, 2026', href: `${GITHUB}/bench-and-bolt-studio/issues/3` },
     ],
     limits: [
       'Runs locally for one trusted coordinator; it has no sign-in, so it must not be hosted publicly as is.',
-      'The customer is a course simulation, not a real client.',
+      'The customer is a course simulation, not a real client. Its acceptance of the four stories is conditional: stay on the shop computer until real sign-in exists.',
+      'Deferred: the customer’s “Needs follow-up” flag (asked for in the finishing week), a status filter, and riders submitting their own requests.',
     ],
     learned:
       'Writing my teammate’s acceptance tests before his code exists made us pin down the route contract early instead of discovering mismatches at integration.',
     links: [
+      { label: 'Try it (setup + 10-minute task)', href: `${GITHUB}/bench-and-bolt-studio#try-this-task` },
       { label: 'Repository', href: `${GITHUB}/bench-and-bolt-studio` },
       { label: 'Project record', href: 'https://garetjax6905.github.io/bench-and-bolt-studio/' },
       { label: 'My intake code (validation.py)', href: `${GITHUB}/bench-and-bolt-studio/blob/main/benchbolt/validation.py` },
       { label: 'My tests (test_intake.py)', href: `${GITHUB}/bench-and-bolt-studio/blob/main/tests/test_intake.py` },
       { label: 'Spec and team plan', href: `${GITHUB}/bench-and-bolt-studio/blob/main/SPEC.md` },
+      { label: 'Mo’s pull request #2 (I reviewed)', href: `${GITHUB}/bench-and-bolt-studio/pull/2` },
+      { label: 'Classmate review (issue #3)', href: `${GITHUB}/bench-and-bolt-studio/issues/3` },
     ],
+    peerReview: {
+      issue: { label: 'Issue #3', href: `${GITHUB}/bench-and-bolt-studio/issues/3` },
+      reviewer: 'A classmate outside our team (Jefferson2036-droid), by hand, following the README.',
+      found:
+        'Accept, Complete and the status history all worked. What confused him: what the “Rider label” field was for, whether he was the customer or shop staff on the form, and why he suddenly switched to a coordinator queue with nothing explaining it. He also noticed the README’s task didn’t match the one he was sent.',
+      changed:
+        'Each page now says at the top who it is for (shop staff on the form, the coordinator on the queue). “Rider label” became “Customer reference”, with a hint saying what it is for. Saving now says “Saved. A coordinator will see this in the coordinator queue” with a link. The README task matches. A new test covers it, and on a phone the queue table now scrolls inside its own box instead of running off the screen.',
+      fix: { label: 'Commit 57eea39', href: `${GITHUB}/bench-and-bolt-studio/commit/57eea39` },
+      retry:
+        'He pulled the fix and redid the same task: roles were clear, “Customer reference” made sense, the saved message and buttons worked, and the history showed both changes. Nothing confusing the second time. Issue closed as resolved.',
+    },
+  },
+  {
+    id: 'portfolio',
+    kind: 'Individual project',
+    title: 'This portfolio',
+    status: 'working',
+    summary:
+      'The site you are on: a Vite + React + TypeScript portfolio on GitHub Pages, written for a small-team hiring manager who wants to see what I built, how I used AI, and how I checked it.',
+    problem:
+      'My target reader hires entry-level front-end and full-stack developers for a small product team, mostly from GitHub and side projects. They scan for a demo and code before reading anything, and they may be on a phone. The site has to get them to proof quickly: a demo, the code, the checks, my résumé.',
+    decisions: [
+      'Built two layouts from one content file and compared them. Chose A (grid and evidence): the sticky left column keeps my résumé, GitHub, LinkedIn and email on screen while the reader scrolls, and each card puts the demo, repository and latest checks right under the title. Layout B is still reachable, labeled “not chosen”.',
+      'Every case study uses the same order: problem, decisions, my part, AI draft → what I checked → result, checks, limits. How I check AI work is the main thing I am promising.',
+      'Honest status badges (working, in progress, not run yet) instead of hiding gaps, and an “evidence at a glance” strip counted from the case studies so the numbers can’t drift.',
+      'Each case study also has its own page, so it can be linked directly.',
+    ],
+    myPart:
+      'Solo project. I chose the reader, the promise and the layout, wrote and fact-checked the content, and directed the coding agent that built the components and tests.',
+    aiUse: {
+      draft:
+        'AI helped me find and summarize job postings for my target role (I read each posting myself). A coding agent built both layouts, the résumé page and the tests from my plan.',
+      checked:
+        'I ran automated tests, an accessibility scan and a link check, then checked by hand on my phone and with only a keyboard. A screenshot check caught a real bug in Layout B, where the dark theme made text unreadable. I also removed claims that were no longer true as the projects changed.',
+      result:
+        'The tests, accessibility scan and link check pass in CI. The classmate review below found two problems my checks didn’t catch, and both are fixed.',
+    },
+    checks: [
+      { name: 'Story, layout, keyboard and résumé tests (Vitest)', result: 'passed', date: 'Dec 9, 2026', href: `${GITHUB}/portfolio/tree/main/src/test` },
+      { name: 'axe-core accessibility scan of the main site, Layout B and the résumé: 0 violations', result: 'passed', date: 'Dec 9, 2026', href: `${GITHUB}/portfolio/blob/main/src/test/a11y.test.tsx` },
+      { name: 'Every external link responds (link check in GitHub Actions)', result: 'passed', href: `${GITHUB}/portfolio/actions` },
+      { name: 'By hand on my phone: profile links open, no sideways scroll', result: 'passed', date: 'Dec 1, 2026', href: `${GITHUB}/portfolio/blob/main/PORTFOLIO.md#checks` },
+      { name: 'Keyboard only: skip link, navigation, profile and project links', result: 'passed', date: 'Dec 1, 2026', href: `${GITHUB}/portfolio/blob/main/PORTFOLIO.md#checks` },
+      { name: 'Classmate review and retry (issue #3)', result: 'passed', date: 'Dec 6, 2026', href: `${GITHUB}/portfolio/issues/3` },
+      { name: 'Screen reader pass', result: 'not run yet' },
+    ],
+    limits: [
+      'No screen reader pass yet; the accessibility scan runs in jsdom and skips colour contrast, which I checked separately.',
+      'LinkedIn and GitHub can show their own sign-in walls on a phone. The site warns about LinkedIn and offers the résumé as a PDF instead.',
+      'My work projects at Essex County College run on college systems, so their scripts are not public.',
+    ],
+    learned:
+      'My automated checks said every link worked, and they did. A real person still got stuck: there was no résumé file to download, and LinkedIn asked him to sign in. A passing test only shows the thing I thought to check.',
+    links: [
+      { label: 'Visit the site', href: 'https://garetjax6905.github.io/portfolio/' },
+      { label: 'Repository', href: `${GITHUB}/portfolio` },
+      { label: 'Project record (PORTFOLIO.md)', href: `${GITHUB}/portfolio/blob/main/PORTFOLIO.md` },
+      { label: 'Latest checks', href: `${GITHUB}/portfolio/actions` },
+      { label: 'Classmate review (issue #3)', href: `${GITHUB}/portfolio/issues/3` },
+    ],
+    peerReview: {
+      issue: { label: 'Issue #3', href: `${GITHUB}/portfolio/issues/3` },
+      reviewer:
+        'Mo, an IS218 classmate, given the task without coaching. His first pass was an AI-assisted walkthrough on his behalf (the issue says so); he did the retry himself, by hand.',
+      found:
+        'He found my part of the group project and opened my code for it, and the résumé and GitHub opened. Two problems: the résumé page told readers to use Print → Save as PDF, with no file to download, and LinkedIn asked for a sign-in with no warning.',
+      changed:
+        'Added a real two-page résumé PDF, generated from the résumé page’s print styles: “Download résumé (PDF)” on the résumé page and “Résumé (PDF)” in the first-screen links. Added a note that LinkedIn may ask you to sign in. Tests cover both.',
+      fix: { label: 'Commit ca467db', href: `${GITHUB}/portfolio/commit/ca467db` },
+      retry: 'Mo retried by hand and downloaded the PDF directly with no problems. Issue closed as resolved.',
+    },
   },
   {
     id: 'lab-setup',

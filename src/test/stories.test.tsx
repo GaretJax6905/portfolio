@@ -42,7 +42,7 @@ describe.each(layouts)('Layout %s', (_name, Layout) => {
     render(<Layout />);
     const group = screen.getByRole('article', { name: 'IS218 Group Customer Studio' });
     expect(group).toHaveTextContent(/my part/i);
-    expect(group).toHaveTextContent(/in progress/i);
+    expect(group).toHaveTextContent(/working/i);
     expect(group).toHaveTextContent(/I own the intake slice/i);
     expect(within(group).getByRole('link', { name: /my intake code/i })).toHaveAttribute(
       'href',
@@ -75,6 +75,7 @@ describe('navigation', () => {
     expect(routeFromHash('')).toBe('a');
     expect(routeFromHash('#/b')).toBe('b');
     expect(routeFromHash('#/resume')).toBe('resume');
+    expect(routeFromHash('#/case/rps-chaos')).toBe('case');
   });
 
   it('keyboard: first Tab reaches the skip link, then the site navigation', async () => {

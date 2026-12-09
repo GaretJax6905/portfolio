@@ -2,7 +2,7 @@
 
 ## Status
 
-- Stage: Review 4 · Improve and hand off (peer review, fix and hand retry by Mo complete Dec 6). Layout A chosen; RPS Chaos case study current as of Dec 1; group case study (Bench & Bolt) updated Dec 6, in progress.
+- Stage: Final Product (Dec 9, 2026). Every case study has its own page for the final submissions, with the real peer issue, the fix and the retry: [RPS Chaos](https://garetjax6905.github.io/portfolio/#/case/rps-chaos) (issue #11), [Group Customer Studio](https://garetjax6905.github.io/portfolio/#/case/group-studio) (Bench & Bolt, issue #3, now working) and [this portfolio](https://garetjax6905.github.io/portfolio/#/case/portfolio) (issue #3).
 - Live: https://garetjax6905.github.io/portfolio/
 - Stack: Vite + React + TypeScript, deployed to GitHub Pages. Built with a coding
   agent; I review and test what it produces.
@@ -272,3 +272,19 @@ This is a self-made update to keep the case study accurate, **not** the peer-rev
 - Update the group card again as Mo's slice and the team's peer review land.
 - The full career reflection stays private in Canvas.
 
+
+## Final Product (Dec 9, 2026)
+
+- **New:** each case study has its own page at `#/case/<id>` (linked from its card), so a final
+  submission can point at one article instead of the homepage. A shared `CaseCard` renders the card
+  in the list and the standalone page, and each article now has a **Peer review → what changed →
+  retry** section.
+- **Content brought up to date:** RPS Chaos now records issue #11 (fix 3e6b6e9, Mo's hand retry).
+  The group case study is **working**: 40 tests, 13/13 browser journey across a restart, 10/10
+  keyboard and phone checks, my review of Mo's PR #2, and the classmate's issue #3 → 57eea39 → retry.
+  Added a case study for this portfolio itself (issue #3 → ca467db → retry).
+- **Checks:** `npm test`, 35 passed (10 new: every case page renders one article with its peer
+  review, fix, retry, try-it and code links); `npm run build` passed; headless Chrome at 1280 px and
+  375 px showed no sideways scroll on the new pages. Also fixed focus on route change so the page no
+  longer scrolls under the sticky top bar.
+- **Still not run:** screen reader pass.
